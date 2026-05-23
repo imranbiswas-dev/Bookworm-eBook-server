@@ -5,12 +5,17 @@ const connectDB = require("./config/db");
 const app = express();
 const port = process.env.PORT || 5000;
 
+const booksRouter = require("./routes/booksRoutes");
+
 // === Global Middleware ===
 app.use(cors());
 app.use(express.json());
 
 // === Database Connection ===
 connectDB();
+
+// === Routers ===
+app.use("/books", booksRouter);
 
 // === Default Route ===
 app.get("/", (req, res) => {
