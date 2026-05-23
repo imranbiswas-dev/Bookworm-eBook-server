@@ -1,5 +1,12 @@
 const express = require("express");
-const { createBook, getBooks, getBookById } = require("../controllers/bookController");
+const {
+  createBook,
+  getBooks,
+  getBookById,
+  getBookByEmail,
+  updateBook,
+  deleteBook,
+} = require("../controllers/bookController");
 
 const router = express.Router();
 
@@ -10,6 +17,15 @@ router.post("/", createBook);
 router.get("/", getBooks);
 
 // === Get Book by ID ===
-router.get("/:id", getBookById)
+router.get("/id/:id", getBookById);
+
+// === Get Book by Email ===
+router.get("/email/:email", getBookByEmail);
+
+// === Update Book ===
+router.put("/:id", updateBook);
+
+// === Delete Book ===
+router.delete("/:id", deleteBook);
 
 module.exports = router;
