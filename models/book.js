@@ -40,6 +40,18 @@ const bookSchema = new mongoose.Schema(
       max: 5,
       default: 0,
     },
+    username: {
+      type: String,
+      required: true,
+    },
+    userPhoto: {
+      type: String,
+      required: true,
+    },
+    email: {
+      type: String,
+      required: true,
+    },
   },
   { timestamps: true },
 );
